@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NestLink Technical Overview</title>
+    <style>
+        body {
+            background-color: #393834;
+            color: #eedba6;
+            font-family: monospace;
+            margin: 0;
+            padding: 40px;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #eedba6;
+            font-weight: normal;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #4c443b;
+            padding: 30px;
+            border: 1px solid #2f2e2a;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #5a5248;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .accent {
+            color: #7b5656;
+        }
+
+        .success {
+            color: #6a9f6f;
+        }
+
+        .warning {
+            color: #b89a5a;
+        }
+
+        .error {
+            color: #a65f5f;
+        }
+
+        .muted {
+            color: #a98a67;
+        }
+
+        a,
+        .interactive {
+            color: #5fa8a0;
+            text-decoration: none;
+        }
+
+        a:hover,
+        .interactive:hover {
+            color: #6fb8af;
+        }
+
+        a:active,
+        .interactive:active {
+            color: #4c8f88;
+        }
+
+        code {
+            background-color: #393834;
+            padding: 2px 6px;
+            border: 1px solid #2f2e2a;
+            color: #eedba6;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>System Architecture Review: Project NestLink</h1>
+        <div class="muted">Department: CyberNest Labs</div>
+        <div class="muted">Document Type: Technical Overview</div>
+
+        <div class="section">
+            <h2>Executive Operational Intent</h2>
+            <p>NestLink is a zero-hallucination, local-first secure shell wrapper engineered to facilitate peer-to-peer
+                remote troubleshooting between internal CyberNest development nodes. The system explicitly bypasses
+                centralized orchestration dependencies to provision direct, secure access between distinct network
+                environments. It adheres to a strict dependency-minimalist architecture by offloading orchestration
+                routing to a distributed hash table while relying exclusively on native system binary protocols for
+                cryptographic session handling.</p>
+        </div>
+
+        <div class="section">
+            <h2>Modular Breakdown</h2>
+            <p><span class="accent">Launcher Service (Shell Environment):</span> Validates critical system dependencies,
+                dynamically allocates unused network ports via socket testing, initiates the underlying daemon processes
+                asynchronously, and provides an automated invocation of the local dashboard UI. It integrates Timeshift
+                snapshot hooks to ensure rapid state recovery prior to incoming session modifications.</p>
+            <p><span class="accent">Local Backend (Go):</span> Provides an isolated, localized HTTP server serving the
+                HTMX dashboard. Exposes internal API endpoints for state polling and connection initiation requests
+                strictly bound to localhost to prevent unauthorized external access.</p>
+            <p><span class="accent">Network Routing Daemon (Rust):</span> The core networking logic engine. Manages
+                distributed hash table bootstrapping operations, publishes the local cryptographic identifier to the
+                network, and executes simultaneous UDP hole punching sequences for external Network Address Translation
+                traversal.</p>
+        </div>
+
+        <div class="section">
+            <h2>Core Functionality &amp; Workflows</h2>
+            <p><strong>1. Initialization Phase:</strong> The primary launcher verifies required dependencies (Go, Rust,
+                Timeshift) and allocates dynamic port space. The backend HTTP server and the Rust network daemon are
+                initialized in parallel background processes.</p>
+            <p><strong>2. Peer Discovery Protocol:</strong> The local Rust daemon hashes a pre-shared cryptographic
+                identifier representing the current machine state and publishes its external network coordinates to the
+                DHT topology.</p>
+            <p><strong>3. Connection Initiation:</strong> An authorized user inputs a target node identifier into the
+                WebGUI. The Go backend processes this input and signals the Rust daemon to query the DHT for the target
+                identifier's current location.</p>
+            <p><strong>4. NAT Traversal and Encrypted Tunneling:</strong> Upon successful coordinate resolution, both
+                nodes perform simultaneous UDP hole punching. A persistent TCP stream is established across the public
+                internet. The standard SSH protocol is then multiplexed over this stream, achieving end-to-end
+                encryption without centralized virtual private networks.</p>
+        </div>
+
+        <div class="section">
+            <h2>Codebase Architecture</h2>
+            <p>The repository structure is compartmentalized as follows:</p>
+            <ul>
+                <li><code>/launcher.sh</code>: The primary execution entry point, dependency management script, and
+                    process orchestrator.</li>
+                <li><code>/backend/main.go</code>: The localized HTTP server and application programming interface
+                    logic.</li>
+                <li><code>/frontend/index.html</code>: The HTMX based dashboard providing real-time system state
+                    visualization.</li>
+                <li><code>/daemon/Cargo.toml</code> &amp; <code>/daemon/src/main.rs</code>: The compiled Rust based
+                    network routing and distributed hash table integration layer.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>

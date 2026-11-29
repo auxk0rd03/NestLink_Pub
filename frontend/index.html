@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NestLink // SYS.01 NOCTURNAL SYNTH-LEDGER</title>
+    <meta name="description" content="Local peer-to-peer remote troubleshooting dashboard for development teams.">
+    <link rel="stylesheet" href="synth-ledger.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body>
+    <div class="container frame-shell">
+        <header class="status-bar">
+            <div>
+                <span class="badge-cv">CV-01</span>
+                <span>NESTLINK // CH_00 P2P_SSH_TUNNEL_SYNTH_LEDGER</span>
+            </div>
+            <div>
+                <span class="val-pos">[SETTLED]</span>
+                <span class="val-pos">[LOCKED]</span>
+                <span class="val-pos">[SYNC_OK]</span>
+                <span class="val-muted">AES-256-GCM // ED25519 // DEADMAN_120S</span>
+            </div>
+        </header>
+
+        <nav class="nav-bank">
+            <a href="/api/network-sense" target="_blank" class="btn-bank">BANK_01 // IEEE_802_SENSE</a>
+            <a href="/api/compliance/cmmc" target="_blank" class="btn-bank">BANK_02 // CMMC_L2_AUDIT</a>
+            <a href="/api/compliance/stig" target="_blank" class="btn-bank">BANK_03 // DISA_STIG_EXPORT</a>
+            <a href="/api/export/stix" target="_blank" class="btn-bank">BANK_04 // STIX_2.1</a>
+            <a href="/api/export/taxii" target="_blank" class="btn-bank">BANK_05 // TAXII_2.1</a>
+            <a href="/api/sbom" target="_blank" class="btn-bank">BANK_06 // CYCLONEDX_SBOM</a>
+        </nav>
+
+        <div class="grid-workspace">
+            <section class="card panel">
+                <div class="panel-header">
+                    <span>CH_01 // LOCAL_ENCLAVE_NODE</span>
+                    <span class="val-pos">[LOCKED]</span>
+                </div>
+                <p class="desc">Share your cryptographic machine ID so an authorized operator can tunnel into your environment.</p>
+
+                <label>MACHINE_ID // ED25519_PEER</label>
+                <div class="id-box">
+                    <span class="id-text" id="local-id-text" hx-get="/api/local-id" hx-trigger="load">Loading...</span>
+                    <button type="button" class="btn-sm btn-bank" id="copy-btn" onclick="copyLocalID()">COPY</button>
+                </div>
+
+                <div class="param-block">
+                    <div class="param-meta">
+                        <span>ENCLAVE_AES_256_GCM</span>
+                        <span class="val-pos">100% [LOCKED]</span>
+                    </div>
+                    <div class="step-meter">||||||||||||||||||||</div>
+                </div>
+                <div class="param-block">
+                    <div class="param-meta">
+                        <span>DEADMAN_ROLLBACK_120S</span>
+                        <span class="val-pos">85% [SYNC_OK]</span>
+                    </div>
+                    <div class="step-meter">|||||||||||||||||...</div>
+                </div>
+
+                <label>TELEMETRY_STATUS</label>
+                <div hx-get="/api/status" hx-trigger="load, every 5s" style="margin-top: 8px;">
+                    <div class="status-indicator">
+                        <span class="status-dot yellow"></span>
+                        <span>[LOADING...]</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card panel">
+                <div class="panel-header">
+                    <span>CH_02 // REMOTE_TUNNEL_BRIDGE</span>
+                    <span class="val-pos">[SETTLED]</span>
+                </div>
+                <p class="desc">Enter remote operator Machine ID to establish a direct Noise-encrypted P2P SSH proxy with 120s dead-man's switch protection.</p>
+
+                <form hx-post="/api/connect" hx-target="#connection-response" hx-indicator="#loading-indicator">
+                    <div hx-get="/api/csrf" hx-trigger="load"></div>
+                    <div class="form-group">
+                        <label for="target-input">REMOTE_MACHINE_ID</label>
+                        <input type="text" id="target-input" name="target_id" placeholder="Enter remote Peer ID (12D3KooW... or 0x...)" required autocomplete="off" spellcheck="false">
+                    </div>
+                    <button type="submit" class="btn-primary btn-bank">CONNECT // INIT_TUNNEL</button>
+                    <div class="htmx-indicator" id="loading-indicator">
+                        <span>[SYNC_WAIT // DIALING_PEER...]</span>
+                    </div>
+                </form>
+
+                <div id="connection-response"></div>
+
+                <div class="panel-header" style="margin-top: 16px;">
+                    <span>CH_03 // PROTOCOL_LEDGER</span>
+                    <span class="val-pos">[SYNC_OK]</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>SEQ_ID</th>
+                            <th>CONTROL</th>
+                            <th>SPECIFICATION</th>
+                            <th class="num-right">STATE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#01-0001</td>
+                            <td>MP.L2-3.8.1</td>
+                            <td>AES-256-GCM Enclave + OS Keyring</td>
+                            <td class="num-right val-pos">[LOCKED]</td>
+                        </tr>
+                        <tr>
+                            <td>#01-0002</td>
+                            <td>SC.L2-3.13.1</td>
+                            <td>120s Transactional Dead-Man Rollback</td>
+                            <td class="num-right val-pos">[SETTLED]</td>
+                        </tr>
+                        <tr>
+                            <td>#01-0003</td>
+                            <td>IEEE-802.11W</td>
+                            <td>Medium Sensing &amp; PMF Verification</td>
+                            <td class="num-right val-pos">[SYNC_OK]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function copyLocalID() {
+            const idSpan = document.getElementById('local-id-text');
+            const idText = idSpan ? idSpan.innerText.trim() : '';
+            if (!idText || idText === 'Loading...') return;
+
+            const btn = document.getElementById('copy-btn');
+            const originalText = btn ? btn.innerText : 'COPY';
+
+            function showSuccess() {
+                if (!btn) return;
+                btn.innerText = 'COPIED';
+                btn.style.borderColor = 'var(--accent-cyan)';
+                btn.style.color = 'var(--accent-cyan)';
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.borderColor = '';
+                    btn.style.color = '';
+                }, 2000);
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(idText).then(showSuccess).catch(() => {
+                    fallbackCopy(idText, showSuccess);
+                });
+            } else {
+                fallbackCopy(idText, showSuccess);
+            }
+        }
+
+        function fallbackCopy(text, onSuccess) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                if (document.execCommand('copy')) {
+                    onSuccess();
+                } else {
+                    prompt('Copy your Machine ID:', text);
+                }
+            } catch (err) {
+                prompt('Copy your Machine ID:', text);
+            }
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>

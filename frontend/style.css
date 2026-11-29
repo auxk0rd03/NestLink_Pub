@@ -1,0 +1,194 @@
+/* SYS.01 "NOCTURNAL SYNTH-LEDGER" - NestLink Stylesheet */
+@import url('synth-ledger.css');
+
+:root {
+  --bg-void: #080C12;
+  --bg-panel: #101420;
+  --bg-purple: #261B38;
+  --border-muted: #1E2436;
+  --accent-purple: #523B78;
+  --accent-cyan: #36A19D;
+  --text-primary: #DCD5C6;
+  --text-muted: #687888;
+  --status-neg: #B85D78;
+  --status-warn: #C9A654;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Fira Code', monospace;
+
+  --bg-main: var(--bg-void);
+  --bg-card: var(--bg-panel);
+  --bg-surface: var(--bg-void);
+  --bg-input: var(--bg-void);
+  --border-color: var(--accent-purple);
+  --border-hover: var(--accent-cyan);
+  --text-success: var(--accent-cyan);
+  --text-warning: var(--status-warn);
+  --text-error: var(--status-neg);
+  --accent-teal: var(--accent-cyan);
+  --accent-teal-hover: var(--accent-cyan);
+  --accent-teal-active: var(--accent-cyan);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  padding: 24px;
+  background-image: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.28) 50%
+  );
+  background-size: 100% 4px;
+}
+
+.container.frame-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-right: 1px solid var(--accent-cyan);
+  border-bottom: 1px solid var(--accent-cyan);
+  padding-right: 16px;
+  padding-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .grid, .grid-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card, .panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--accent-purple);
+  padding: 12px;
+}
+
+.card p.desc {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: 0 0 12px 0;
+}
+
+.id-box {
+  background-color: var(--bg-void);
+  border: 1px solid var(--border-muted);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.id-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  word-break: break-all;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+input[type="text"] {
+  width: 100%;
+  background-color: var(--bg-void);
+  border: 1px solid var(--accent-purple);
+  color: var(--text-primary);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--bg-purple);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+}
+
+.status-dot.green { background-color: var(--accent-cyan); }
+.status-dot.yellow { background-color: var(--status-warn); }
+
+.alert {
+  background-color: var(--bg-void);
+  border: 1px solid var(--accent-purple);
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.alert-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.alert-success { border-left: 2px solid var(--accent-cyan); }
+.alert-warning { border-left: 2px solid var(--status-warn); }
+.alert-error { border-left: 2px solid var(--status-neg); }
+.alert-neutral { border-left: 2px solid var(--accent-purple); }
+
+.cmd-snippet {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-muted);
+  padding: 8px 10px;
+  margin-top: 8px;
+}
+
+.cmd-label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.cmd-snippet code {
+  font-family: var(--font-mono);
+  color: var(--accent-cyan);
+  font-size: 12px;
+}
+
+.mt-3 { margin-top: 12px; }
